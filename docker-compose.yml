@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  webapp:
+    image: creating-center-app:latest
+    container_name: creative_center_container
+    ports:
+      - "8013:8080"
+    restart: unless-stopped
+    volumes:
+      - ./db_data:/app
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
